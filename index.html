@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>My Valentine 💖</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ff5f9e,#ff9fbf);
+  color:white;
+  overflow:hidden;
+}
+
+.page{
+  display:none;
+  width:90%;
+  max-width:420px;
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(12px);
+  border-radius:25px;
+  padding:25px;
+  text-align:center;
+  box-shadow:0 20px 40px rgba(0,0,0,0.2);
+  animation: fade 0.6s ease;
+}
+
+.page.active{ display:block; }
+
+@keyframes fade{
+  from{ opacity:0; transform:scale(0.95); }
+  to{ opacity:1; transform:scale(1); }
+}
+
+.circle{
+  width:160px;
+  height:160px;
+  border-radius:50%;
+  object-fit:cover;
+  border:4px solid white;
+  margin-bottom:15px;
+}
+
+img.ring{ width:180px; }
+
+button{
+  margin:15px 10px 0;
+  padding:12px 30px;
+  border:none;
+  border-radius:30px;
+  background:#ff2f7d;
+  color:white;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* 💝 HEART ANIMATION */
+.heart{
+  position: fixed;
+  bottom:-30px;
+  font-size:22px;
+  animation: heartFloat 5s linear forwards;
+  pointer-events:none;
+}
+
+@keyframes heartFloat{
+  from{ transform:translateY(0) scale(1); opacity:1; }
+  to{ transform:translateY(-120vh) scale(1.5); opacity:0; }
+}
+
+/* 💍 RING FLOAT */
+.ring-float{
+  position:fixed;
+  bottom:-50px;
+  animation: floatUp 4s linear infinite;
+  width:40px;
+}
+
+@keyframes floatUp{
+  from{ transform:translateY(0); opacity:1; }
+  to{ transform:translateY(-120vh); opacity:0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- OPEN PAGE -->
+<div class="page active">
+  <h2>💌</h2>
+  <p>Tap to open 👐 </p>
+  <button onclick="start()">OPEN ❤️</button>
+</div>
+
+<!-- PAGE 1 -->
+<div class="page">
+  <img class="circle" src="https://i.ibb.co/tM4jTf0R/IMG-20251208-115254-857.jpg">
+  <h2>My Love 💖</h2>
+  <p> Happy valentine's day 🫂 💝</p>
+  <button onclick="next()">Next</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page">
+  <p>I Just write something for you by my heart 🫀</p>
+  <button onclick="next()">Next</button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page">
+  <p>
+    I want to tell you that, when I saw you first time on call 🥹 you look gorgeous i dont know 
+    what happen to me on that night, I really fall in love with you 😊.
+    Because you are beautiful and gorgeous. I suddenly started to like you 💘. Because i want  a bueatyfull wife like you 😆
+    I dont know i am handsome or not 😆. Forget it..... 
+    But sometimes I think that if I lost you then i don't know what to do maybe i dont choose someone as my life partner🥺.
+    Because My heart don't say to leave you 😭🥲.
+  </p>
+  <button onclick="next()">Next</button>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page">
+  <p>
+    I really love you. I know it difficult to choose a best life partner wihout k owing about him is he good or not but I never leave you I promise you 🤝.
+    I am not like other guys. I love you soo much 😩🫶.
+    But I don't know you love me or not 🥲.
+    I promise I am loyal to you I never break my promise 
+    Because my dont teach me to hurt someone and break any trust 🙂.
+    and If you be my future wife i give you everything of my life 🫀.
+      I want to know one thing from you.
+  </p>
+  <button onclick="next()">Next</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page">
+  <img class="ring" src="https://img.sanishtech.com/u/2784720bea3995b12e670d1913612c2d.png">
+  <h2>WILL YOU MARRY ME IN FUTURE and become my Future wife TRANG 🌹💍</h2>
+  <button onclick="yes()">YES 💖</button>
+  <button onclick="no()">NO 😅</button>
+  <p id="result"></p>
+</div>
+
+<script>
+let pages=document.querySelectorAll('.page');
+let current=0;
+
+function start(){
+  pages[0].classList.remove('active');
+  current=1;
+  pages[current].classList.add('active');
+  startHearts();
+}
+
+function next(){
+  pages[current].classList.remove('active');
+  current++;
+  pages[current].classList.add('active');
+}
+
+/* ✅ YES BUTTON */
+function yes(){
+  document.getElementById("result").innerText="Congratulations 🎉💖";
+
+  for(let i=0;i<15;i++){
+    let ring=document.createElement("img");
+    ring.src="https://img.sanishtech.com/u/2784720bea3995b12e670d1913612c2d.png";
+    ring.className="ring-float";
+    ring.style.left=Math.random()*100+"vw";
+    ring.style.animationDuration=3+Math.random()*3+"s";
+    document.body.appendChild(ring);
+    setTimeout(()=>ring.remove(),5000);
+  }
+
+  let msg = encodeURIComponent("She clicked YES 💖💍");
+  window.open("https://wa.me/919204842093?text="+msg,"_blank");
+}
+
+/* ❌ NO BUTTON */
+function no(){
+  document.getElementById("result").innerText="wrong option click on yes 😆";
+
+  let msg = encodeURIComponent("She clicked NO 😅");
+  window.open("https://wa.me/919204842093?text="+msg,"_blank");
+}
+
+/* 💝 HEART START */
+function startHearts(){
+  setInterval(()=>{
+    let heart=document.createElement("div");
+    heart.className="heart";
+    heart.innerText="💝";
+    heart.style.left=Math.random()*100+"vw";
+    heart.style.animationDuration=3+Math.random()*3+"s";
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(),6000);
+  },500);
+}
+</script>
+
+</body>
+</html>
